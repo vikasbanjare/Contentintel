@@ -32,7 +32,20 @@ window.addResearch({ script: { systemGuidance: `...new findings...` } });
 …then add `<script src="research-7.js"></script>` after research-6 in index.html and upload both. Strings append, arrays concatenate — nothing is ever lost.
 
 ## Rebuilding the app
-`python3 build-v2.py` regenerates index.html from `src-v2/` sources.
+One-time setup: `npm install` (installs esbuild, a build tool only; the site stays static).
+
+`python3 build-v2.py` regenerates `src-v2/index.template.html` from the `src-v2/` sources, then
+precompiles the JSX into plain JavaScript and writes `index.html` (what GitHub Pages serves).
+Edit `src-v2/*.jsx` or the template, never `index.html` directly. `node build-worker.mjs`
+rebuilds `worker.js` with the research files. `npm run build` runs both.
+
+If esbuild is missing, the build warns and ships the uncompiled template, which still works but
+makes every visitor download a 3 MB in-browser compiler. Run `npm install` and rebuild.
+
+## Speed and monitoring
+- Lab check on any device: open `https://contentintel.in/?perf=1`, wait 8 s, read the console table.
+- Real-visitor Core Web Vitals: paste a Cloudflare Web Analytics token into `CI_ANALYTICS.cfBeaconToken`
+  in `src-v2/index.template.html`, rebuild and push.
 
 ## Keys
 Anthropic API key lives only in the visitor's browser (localStorage), sent directly to Anthropic. Admin research editor: `?admin=vikas-intel-2026`.

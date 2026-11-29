@@ -21,6 +21,10 @@ function CIApp() {
     if (researchReady) return;
     let done = false;
     const tryLoad = async () => {
+      // Signed-out visitors (most first visits) have no private research to load:
+      // render as soon as sign-in state is known instead of waiting for the 7 s
+      // fallback below, which every signed-out visitor used to sit through.
+      if (window.CI_AUTH_KNOWN && !window.CI_SESSION) { if (!done) { done = true; setResearchReady(true); } return; }
       if (window.CI_SESSION && window.ciEnsureResearch) {
         await window.ciEnsureResearch();
         if (!done) { done = true; setResearchReady(true); }
@@ -32,6 +36,9 @@ function CIApp() {
     const t = setTimeout(() => { if (!done) setResearchReady(true); }, 7000); // never block forever
     return () => { window.removeEventListener('ci-auth', f); clearTimeout(t); };
   }, [researchReady]);
+  // Speed metric: when the usable app (not the loading screen) first appears.
+  // Read by the ?perf=1 readout in index.html.
+  React.useEffect(() => { if (researchReady && !window.__ciAppReady) window.__ciAppReady = Math.round(performance.now()); }, [researchReady]);
   const [gateStep, setGateStep] = React.useState(() => {
     if (typeof window !== 'undefined' && window.CI_SESSION) return null;
     return (window.ciGateDone && window.ciGateDone()) ? null : 'welcome';
@@ -126,16 +133,8 @@ function CIApp() {
   else if (tab === 'research') View = admin ? <ResearchTab onClose={exitResearch} onNav={nav} /> : <HomeView onNav={nav} onOpenKey={openKey} hasKey={hasKey} />;
   else if (tab === 'train') View = admin ? <TrainTab onClose={exitResearch} onNav={nav} onOpenKey={openKey} /> : <HomeView onNav={nav} onOpenKey={openKey} hasKey={hasKey} />;
 
-  // Preload all videos into the browser cache on first mount
-  React.useEffect(() => {
-    const urls = Object.values(window.CI_VIDEOS || {}).filter(Boolean);
-    urls.forEach(url => {
-      const v = document.createElement('video');
-      v.src = url;
-      v.preload = 'auto';
-      v.muted = true;
-    });
-  }, []);
+  // (Removed: an effect that preloaded ALL four videos, ~4.8 MB, on every first
+  // visit, including two hero videos the app never shows.)
 
   // Dismiss splash screen once app is mounted
   React.useEffect(() => {
@@ -144,7 +143,7 @@ function CIApp() {
     const t = setTimeout(() => {
       el.style.opacity = '0';
       setTimeout(() => { try { el.remove(); } catch(e){} }, 600);
-    }, 1400);
+    }, 200); // was 1400 ms: a fixed delay that hid an already-ready app
     return () => clearTimeout(t);
   }, []);
 
@@ -152,6 +151,19 @@ function CIApp() {
   const ambientDark  = V.ambientDark  || '';
   const ambientLight = V.ambientLight || V.ambientDark || '';
   const onTool = tab !== 'home';
+  // Ambient video is decorative (5-8% opacity). Load ONE (current theme) and only
+  // after the first visit to a tool; never with reduced motion or data saver.
+  // Once mounted it stays mounted so tab switches never reload it.
+  const ambientAllowed = React.useMemo(() => {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return false;
+    } catch (e) {}
+    return true;
+  }, []);
+  const [ambientOn, setAmbientOn] = React.useState(false);
+  React.useEffect(() => { if (onTool && ambientAllowed && !ambientOn) setAmbientOn(true); }, [onTool, ambientAllowed, ambientOn]);
+  const ambientSrc = theme === 'light' ? ambientLight : ambientDark;
 
   if (gateStep === 'welcome') {
     return <AuthGate onAuthed={() => setGateStep('pricing')} />;
@@ -192,18 +204,11 @@ function CIApp() {
 
       {/* Ambient videos: ALWAYS mounted so the browser never reloads them on tab switch.
           Visibility is controlled by opacity + CSS transition only. */}
-      {ambientDark && (
-        <video src={ambientDark} autoPlay muted loop playsInline
+      {ambientOn && ambientSrc && (
+        <video key={ambientSrc} src={ambientSrc} autoPlay muted loop playsInline preload="auto" aria-hidden="true"
           style={{ position:'fixed', inset:0, width:'100%', height:'100%', objectFit:'cover',
                    pointerEvents:'none', zIndex:0,
-                   opacity: onTool && theme !== 'light' ? 0.08 : 0,
-                   transition: 'opacity 0.7s ease' }} />
-      )}
-      {ambientLight && (
-        <video src={ambientLight} autoPlay muted loop playsInline
-          style={{ position:'fixed', inset:0, width:'100%', height:'100%', objectFit:'cover',
-                   pointerEvents:'none', zIndex:0,
-                   opacity: onTool && theme === 'light' ? 0.05 : 0,
+                   opacity: onTool ? (theme === 'light' ? 0.05 : 0.08) : 0,
                    transition: 'opacity 0.7s ease' }} />
       )}
 

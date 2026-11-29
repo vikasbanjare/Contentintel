@@ -82,10 +82,15 @@ function ScriptTab({ onOpenKey, onNav }) {
       const c = String(content || '').trim();
       if (c) { if (compare && text.trim()) setTextB(c); else setText(c); }
     };
-    if ((name.endsWith('.docx') || name.endsWith('.doc')) && window.mammoth) {
+    if (name.endsWith('.docx') || name.endsWith('.doc')) {
+      // mammoth (~650 KB) used to load render-blocking on every visit; it now
+      // loads only when someone actually picks a Word file.
       const reader = new FileReader();
       reader.onload = async (ev) => {
-        try { const r = await window.mammoth.extractRawText({ arrayBuffer: ev.target.result }); apply(r.value || ''); }
+        try {
+          if (!window.mammoth) await window.loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js', 'mammoth');
+          const r = await window.mammoth.extractRawText({ arrayBuffer: ev.target.result }); apply(r.value || '');
+        }
         catch (ex) { apply(''); }
       };
       reader.readAsArrayBuffer(f);

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Build index.html for the v2 app from src-v2/ sources. New jsx files in
 NEW_SECTIONS are inserted automatically. Research stays external."""
-import pathlib, re
+import pathlib, re, shutil, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src-v2"
-TPL = ROOT / "index.html"
+TPL = SRC / "index.template.html"   # editable template (JSX blocks)
+OUT = ROOT / "index.html"            # what GitHub Pages serves (precompiled)
 RESEARCH_TAGS = []  # research now lives server-side in the Worker (not shipped to the browser)
 # name -> insert before this existing section's script block
 NEW_SECTIONS = {
@@ -61,4 +62,13 @@ tpl = re.sub(r'\n?\s*<script src="research(?:-\d+)?\.js"></script>', '', tpl)
 
 TPL.write_text(tpl, encoding="utf-8")
 rt = 0
-print(f"index.html: {len(tpl):,} bytes | {n} sections | scripts {tpl.count('<script')}/{tpl.count('</script>')} | research {rt}/6")
+print(f"template: {len(tpl):,} bytes | {n} sections | scripts {tpl.count('<script')}/{tpl.count('</script>')} | research {rt}/6")
+
+# Precompile JSX -> plain JS (scripts/compile-html.mjs, needs `npm install` once).
+# Without esbuild we fall back to shipping the template as-is: it still works,
+# but browsers then download babel-standalone and compile at runtime (slow).
+try:
+    subprocess.run(["node", str(ROOT / "scripts" / "compile-html.mjs")], cwd=ROOT, check=True)
+except (FileNotFoundError, subprocess.CalledProcessError) as e:
+    shutil.copyfile(TPL, OUT)
+    print(f"WARNING: precompile failed ({e}); index.html = uncompiled template. Run `npm install` and rebuild.")
