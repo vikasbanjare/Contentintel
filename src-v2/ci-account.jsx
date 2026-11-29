@@ -33,9 +33,15 @@ async function refreshSession() {
     const { data } = await sb.auth.getSession();
     window.CI_SESSION = data.session ? data.session.access_token : null;
     window.CI_USER = data.session ? data.session.user : null;
+    window.CI_AUTH_KNOWN = true;
     window.dispatchEvent(new Event('ci-auth'));
     return data.session;
-  } catch (e) { return null; }
+  } catch (e) {
+    // Sign-in library unavailable: treat as signed out so the app never waits on it.
+    window.CI_AUTH_KNOWN = true;
+    try { window.dispatchEvent(new Event('ci-auth')); } catch (e2) {}
+    return null;
+  }
 }
 // After an OAuth (Google) redirect, apply the invite code the user typed
 // before they were sent to Google, so the Worker can auto-approve them.
@@ -55,6 +61,7 @@ if (saasOn) {
       window.CI_SESSION = session ? session.access_token : null;
       window.CI_USER = session ? session.user : null;
       applyPendingInvite(sb, session);
+      window.CI_AUTH_KNOWN = true;
       try { window.dispatchEvent(new Event('ci-auth')); } catch (e) {}
       try {
         if (session && (location.hash.includes('access_token') || location.search.includes('code='))) {

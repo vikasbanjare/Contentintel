@@ -1,0 +1,11 @@
+{
+  "name": "contentintel",
+  "private": true,
+  "description": "Build tooling only. The site itself is static (GitHub Pages).",
+  "scripts": {
+    "build": "python3 build-v2.py && node build-worker.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

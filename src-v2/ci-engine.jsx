@@ -332,7 +332,10 @@ async function compressForApi(im, maxPx = 1024, quality = 0.85) {
 }
 
 // ── The real call -- direct browser → Anthropic (BYO key) ─────────────────────
-async function callClaudeOnce({ system, userText, image, images, model, maxTokens = 1800, temperature, forceJson, webSearch }) {
+async function callClaudeOnce({ system, userText, image, images, model, maxTokens = 1800, temperature, forceJson, webSearch, tool }) {
+  // tool: optional custom structured-output tool {name, description, input_schema}.
+  // Defaults to the standard report; the Ads steps pass their own shapes.
+  const RT = tool || REPORT_TOOL;
   // Compress all images once here so both the SaaS and BYO paths use the
   // smaller versions — no duplication and no change to stored previews.
   const rawImgs = (images && images.length) ? images.filter(Boolean) : (image ? [image] : []);
@@ -376,8 +379,8 @@ async function callClaudeOnce({ system, userText, image, images, model, maxToken
     // also expected (model searches first, then calls submit_report); force the tool
     // directly when no web search is involved (quick engine / Haiku).
     const saasToolPayload = forceJson ? {
-      tools: [REPORT_TOOL],
-      tool_choice: saasWebExpected ? { type: "any" } : { type: "tool", name: "submit_report" },
+      tools: [RT],
+      tool_choice: saasWebExpected ? { type: "any" } : { type: "tool", name: RT.name },
     } : {};
     const resS = await fetch(saas.workerUrl, {
       method: "POST",
@@ -401,7 +404,7 @@ async function callClaudeOnce({ system, userText, image, images, model, maxToken
       if (resS.status === 529 || resS.status === 503) throw new Error("The AI service is temporarily overloaded — try again in a minute.");
       throw new Error(msg || ("Request failed (" + resS.status + ")."));
     }
-    const reportBlockS = forceJson ? (dataS.content || []).find(b => b.type === "tool_use" && b.name === "submit_report") : null;
+    const reportBlockS = forceJson ? (dataS.content || []).find(b => b.type === "tool_use" && b.name === RT.name) : null;
     const textS = reportBlockS
       ? JSON.stringify(reportBlockS.input)
       : (dataS.content || []).filter(b => b.type === "text").map(b => b.text).join("");
@@ -450,11 +453,11 @@ async function callClaudeOnce({ system, userText, image, images, model, maxToken
   // when web search is also active so the model searches first, then calls submit_report.
   const toolsArr = [
     ...(webOn ? [{ type: 'web_search_20250305', name: 'web_search', max_uses: 4 }] : []),
-    ...(forceJson ? [REPORT_TOOL] : []),
+    ...(forceJson ? [RT] : []),
   ];
   const tools = toolsArr.length > 0 ? toolsArr : undefined;
   const toolChoice = forceJson
-    ? (webOn ? { type: "any" } : { type: "tool", name: "submit_report" })
+    ? (webOn ? { type: "any" } : { type: "tool", name: RT.name })
     : undefined;
   const betaStr = webOn ? "prompt-caching-2024-07-31,web-search-2025-03-05" : "prompt-caching-2024-07-31";
 
@@ -490,7 +493,7 @@ async function callClaudeOnce({ system, userText, image, images, model, maxToken
     }
     break;
   }
-  const reportBlock = forceJson ? allBlocks.find(b => b.type === "tool_use" && b.name === "submit_report") : null;
+  const reportBlock = forceJson ? allBlocks.find(b => b.type === "tool_use" && b.name === RT.name) : null;
   const text = reportBlock
     ? JSON.stringify(reportBlock.input)
     : allBlocks.filter(c => c.type === "text").map(c => c.text).join("");
@@ -1290,7 +1293,7 @@ function useAnalysis(type, opts = {}) {
     } catch (e) {}
   }, [pk, state, report, usage, sources]);
 
-  async function run({ userText, image, images, maxTokens, system }) {
+  async function run({ userText, image, images, maxTokens, system, tool }) {
     setErr(""); setReport(null); setUsage(null); setSources(null); setState("loading");
     const prov = getProvider();
     if (!canRunAnalysis()) {
@@ -1313,14 +1316,14 @@ function useAnalysis(type, opts = {}) {
     }
     try {
       const { text, usage, sources: rawSources } = prov === 'groq'
-        ? await callGroqAnalysis({ system: system || buildSystem(type), userText, maxTokens })
+        ? await callGroqAnalysis({ system: system || buildSystem(type), userText, maxTokens, tool })
         : prov === 'openrouter'
-          ? await callOpenRouterAnalysis({ system: system || buildSystem(type), userText, maxTokens })
+          ? await callOpenRouterAnalysis({ system: system || buildSystem(type), userText, maxTokens, tool })
           : prov === 'gemini'
-            ? await callGeminiAnalysis({ system: system || buildSystem(type), userText, maxTokens })
+            ? await callGeminiAnalysis({ system: system || buildSystem(type), userText, maxTokens, tool })
             : prov === 'cerebras'
-              ? await callCerebrasAnalysis({ system: system || buildSystem(type), userText, maxTokens })
-              : await callClaude({ system: system || buildSystem(type), userText, image, images, maxTokens, temperature: 0.4, forceJson: true });
+              ? await callCerebrasAnalysis({ system: system || buildSystem(type), userText, maxTokens, tool })
+              : await callClaude({ system: system || buildSystem(type), userText, image, images, maxTokens, temperature: 0.4, forceJson: true, tool });
       let json = parseReport(text);
       if (!json || typeof json !== "object") {
         const body = (text || "").trim();
@@ -2259,10 +2262,11 @@ async function transcribeWithGroq(file, groqKey) {
 // Analysis via Cerebras (free 1M tokens/day, OpenAI-compatible, very fast).
 // Browser CORS is unverified — if blocked, the fetch throws and we surface a clear
 // message pointing the user to Gemini/Groq instead. Returns { text, usage }.
-async function callCerebrasAnalysis({ system, userText, maxTokens = 1800 }) {
+async function callCerebrasAnalysis({ system, userText, maxTokens = 1800, tool }) {
+  const RT = tool || REPORT_TOOL;
   const key = getCerebrasKey();
   if (!key) throw new Error("NO_CEREBRAS_KEY");
-  const tool = { type: "function", function: { name: REPORT_TOOL.name, description: REPORT_TOOL.description, parameters: REPORT_TOOL.input_schema } };
+  const oaTool = { type: "function", function: { name: RT.name, description: RT.description, parameters: RT.input_schema } };
   const messages = [...(system ? [{ role: "system", content: system }] : []), { role: "user", content: userText }];
   let lastErr;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -2272,7 +2276,7 @@ async function callCerebrasAnalysis({ system, userText, maxTokens = 1800 }) {
       res = await fetch("https://api.cerebras.ai/v1/chat/completions", {
         method: "POST",
         headers: { "content-type": "application/json", "Authorization": "Bearer " + key },
-        body: JSON.stringify({ model: "llama-3.3-70b", max_tokens: maxTokens, messages, tools: [tool], tool_choice: { type: "function", function: { name: "submit_report" } } }),
+        body: JSON.stringify({ model: "llama-3.3-70b", max_tokens: maxTokens, messages, tools: [oaTool], tool_choice: { type: "function", function: { name: RT.name } } }),
       });
     } catch (e) { throw new Error("Couldn't reach Cerebras — it may block direct browser calls (CORS). Try Gemini or Groq instead."); }
     if (res.status === 429) { lastErr = new Error("Cerebras rate limit hit. Wait a moment and try again."); continue; }
@@ -2323,12 +2327,13 @@ async function callTextLLM({ system, userText, maxTokens = 1500 }) {
   const data = await res.json(); return ((((data.choices || [])[0] || {}).message) || {}).content || "";
 }
 
-async function callGroqAnalysis({ system, userText, maxTokens = 1800 }) {
+async function callGroqAnalysis({ system, userText, maxTokens = 1800, tool }) {
+  const RT = tool || REPORT_TOOL;
   const groqKey = getGroqKey();
   if (!groqKey) throw new Error("NO_GROQ_KEY");
   const groqTool = {
     type: "function",
-    function: { name: REPORT_TOOL.name, description: REPORT_TOOL.description, parameters: REPORT_TOOL.input_schema },
+    function: { name: RT.name, description: RT.description, parameters: RT.input_schema },
   };
   const messages = [
     ...(system ? [{ role: "system", content: system }] : []),
@@ -2342,7 +2347,7 @@ async function callGroqAnalysis({ system, userText, maxTokens = 1800 }) {
       res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: { "content-type": "application/json", "Authorization": "Bearer " + groqKey },
-        body: JSON.stringify({ model: "llama-3.3-70b-versatile", max_tokens: maxTokens, messages, tools: [groqTool], tool_choice: { type: "function", function: { name: "submit_report" } } }),
+        body: JSON.stringify({ model: "llama-3.3-70b-versatile", max_tokens: maxTokens, messages, tools: [groqTool], tool_choice: { type: "function", function: { name: RT.name } } }),
       });
     } catch (e) { throw new Error("Couldn't reach Groq (network error). Check your connection."); }
     if (res.status === 429) {
@@ -2373,12 +2378,13 @@ async function callGroqAnalysis({ system, userText, maxTokens = 1800 }) {
 
 // Analysis via OpenRouter (400+ models, many completely free).
 // Returns { text, usage } in the same shape as callClaudeOnce so useAnalysis can swap providers.
-async function callOpenRouterAnalysis({ system, userText, maxTokens = 1800 }) {
+async function callOpenRouterAnalysis({ system, userText, maxTokens = 1800, tool }) {
+  const RT = tool || REPORT_TOOL;
   const key = getOpenRouterKey();
   if (!key) throw new Error("NO_OPENROUTER_KEY");
   const orTool = {
     type: "function",
-    function: { name: REPORT_TOOL.name, description: REPORT_TOOL.description, parameters: REPORT_TOOL.input_schema },
+    function: { name: RT.name, description: RT.description, parameters: RT.input_schema },
   };
   const messages = [
     { role: "system", content: system || "" },
@@ -2397,7 +2403,7 @@ async function callOpenRouterAnalysis({ system, userText, maxTokens = 1800 }) {
           "HTTP-Referer": typeof window !== "undefined" ? window.location.origin : "",
           "X-Title": "ContentIntel",
         },
-        body: JSON.stringify({ model, max_tokens: maxTokens, messages, tools: [orTool], tool_choice: { type: "function", function: { name: "submit_report" } } }),
+        body: JSON.stringify({ model, max_tokens: maxTokens, messages, tools: [orTool], tool_choice: { type: "function", function: { name: RT.name } } }),
       });
     } catch (e) { throw new Error("Couldn't reach OpenRouter (network error). Check your connection."); }
     if (res.status === 429) {
@@ -2428,14 +2434,16 @@ async function callOpenRouterAnalysis({ system, userText, maxTokens = 1800 }) {
 
 // Analysis via Google Gemini (generous free tier, browser-CORS supported with an
 // AI Studio key). Uses JSON output mode and returns { text, usage } like the others.
-async function callGeminiAnalysis({ system, userText, maxTokens = 1800 }) {
+async function callGeminiAnalysis({ system, userText, maxTokens = 1800, tool }) {
   const key = getGoogleKey();
   const proxy = getProxyUrl();
   if (!key && !proxy) throw new Error("NO_GOOGLE_KEY");
   const mdl = "gemini-2.0-flash";
   // Gemini's strict function-calling schema rejects open-ended objects (our
   // sections[] items), so use JSON output mode + an explicit shape instruction.
-  const sysJson = (system || "") +
+  const sysJson = tool
+    ? (system || "") + "\n\nIMPORTANT: Respond with ONLY a single minified JSON object (no markdown fences, no prose) matching this JSON schema exactly:\n" + JSON.stringify(tool.input_schema)
+    : (system || "") +
     "\n\nIMPORTANT: Respond with ONLY a single minified JSON object — no markdown fences, no prose, no tool wrapper. " +
     "It must contain: verdict {level (green|yellow|red), title, text}, overall (0-100 number), " +
     "scores (array of {name, score, why}), sections (array of {type, ...} using the section types described above), " +

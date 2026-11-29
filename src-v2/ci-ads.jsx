@@ -232,6 +232,49 @@ Return JSON: {"concept":"one sentence","storyboard":[{"time":"0-3s","shot":"what
 `Return JSON: {"concept":"one sentence","google":{"prompt":"for Gemini/Imagen (Nano Banana): natural-language scene description, ${f.ratio}, no text"},"openai":{"prompt":"for ChatGPT image generation: first sentence names the format and ratio, then the scene, no text"},"claude":{"prompt":"a prompt to paste into Claude asking for ONE self-contained HTML file (inline CSS, no external assets) at exactly ${f.w}x${f.h} that lays out the ad with the exact copy as live text, a labelled <div> placeholder for the background photo with a CSS gradient fallback, the CTA button, and spacing that respects the safe zone"},"tips":["3 short tips"]}`}`;
 }
 
+// ── Structured-output tools ─────────────────────────────────────────────────
+// The engine forces a tool call for analysis runs. Without these, every provider
+// was forced into the generic Script/Thumbnail "submit_report" schema, so the
+// Ads steps got a scorecard instead of ideas or an ad set (the "came back
+// incomplete" error). Each step now gets a schema matching its normaliser.
+const S = (type, extra) => ({ type, ...(extra || {}) });
+const STR = S('string'), NUM = S('number'), STRS = S('array', { items: STR });
+const obj = (props, req) => ({ type: 'object', properties: props, required: req || Object.keys(props) });
+const BEAT = obj({ time: STR, visual: STR, onScreenText: STR, voiceover: STR }, ['visual']);
+const IDEAS_TOOL = { name: 'submit_ideas', description: 'Submit the ranked ad concepts.', input_schema: obj({
+  ideas: S('array', { items: obj({ name: STR, angle: STR, persona: STR, hook: STR, formats: STRS, metaFit: NUM, googleFit: NUM,
+    policyRisk: S('string', { enum: ['low', 'medium', 'high'] }), whyItWorks: STR, watchOut: STR }, ['name', 'angle', 'hook', 'formats', 'metaFit', 'googleFit', 'policyRisk', 'whyItWorks']) }),
+  note: STR }, ['ideas']) };
+const META_OUT = obj({
+  primaryTexts: S('array', { items: obj({ angle: STR, text: STR }) }), headlines: STRS, descriptions: STRS, cta: STR,
+  videoScript: obj({ length: STR, hook: BEAT, beats: S('array', { items: BEAT }), cta: BEAT }, ['hook', 'beats', 'cta']),
+}, ['primaryTexts', 'headlines', 'descriptions', 'cta', 'videoScript']);
+const GOOGLE_OUT = obj({
+  headlines: STRS, descriptions: STRS, paths: STRS,
+  sitelinks: S('array', { items: obj({ text: STR, desc1: STR, desc2: STR }) }), callouts: STRS,
+  keywords: S('array', { items: obj({ text: STR, match: S('string', { enum: ['exact', 'phrase', 'broad'] }) }) }), negatives: STRS,
+});
+function writeTool(platform) {
+  const props = { notes: STR }, req = [];
+  if (platform !== 'Google') { props.meta = META_OUT; req.push('meta'); }
+  if (platform !== 'Meta') { props.google = GOOGLE_OUT; req.push('google'); }
+  return { name: 'submit_ad_set', description: 'Submit the launch-ready ad set.', input_schema: obj(props, req) };
+}
+const CHECK_TOOL = { name: 'submit_ad_review', description: 'Submit the ad review.', input_schema: obj({
+  scores: S('array', { items: obj({ name: STR, score: NUM, why: STR }) }),
+  verdict: S('string', { enum: ['ready', 'fix first', 'rewrite'] }),
+  issues: S('array', { items: obj({ level: S('string', { enum: ['red', 'yellow', 'green'] }), text: STR, fix: STR }) }),
+  policyFlags: S('array', { items: obj({ rule: STR, why: STR, severity: S('string', { enum: ['high', 'medium', 'low'] }) }) }),
+  rewrites: obj({ primary: STRS, headline: STRS, headlines: STRS, descriptions: STRS }, []),
+  bottomLine: STR,
+}, ['scores', 'verdict', 'issues', 'policyFlags', 'rewrites', 'bottomLine']) };
+function visualTool(isVideo) {
+  const P = obj({ prompt: STR });
+  const props = { concept: STR, google: P, openai: P, claude: P, tips: STRS };
+  if (isVideo) props.storyboard = S('array', { items: obj({ time: STR, shot: STR, onScreenText: STR, voiceover: STR }, ['time', 'shot']) });
+  return { name: 'submit_creative_prompts', description: 'Submit the creative prompts.', input_schema: obj(props, ['concept', 'google', 'openai', 'claude', 'tips', ...(isVideo ? ['storyboard'] : [])]) };
+}
+
 // ── Normalisers: validate and clean every model reply ───────────────────────
 function normIdeas(r) {
   const ideas = (r && Array.isArray(r.ideas) ? r.ideas : []).filter(i => i && strOf(i.name) && strOf(i.hook)).map(i => ({
@@ -522,7 +565,7 @@ function IdeasMode({ mood, platform, catId, brief, onOpenKey, onUseIdea }) {
   const ranked = R.data ? rankIdeas(R.data.ideas, platform) : [];
   return (
     <div>
-      <window.AnalyzeButton mood={mood} onClick={() => briefReady(brief) && R.go({ userText, maxTokens: 2200, system: s })} loading={R.state === 'loading'}
+      <window.AnalyzeButton mood={mood} onClick={() => briefReady(brief) && R.go({ userText, maxTokens: 2200, system: s, tool: IDEAS_TOOL })} loading={R.state === 'loading'}
         estIn={window.estTokens(s, userText)} estOut={2200} label="Generate ranked ideas" disabled={!briefReady(brief)} disabledHint="Describe what you're advertising first (a sentence is enough)." />
       {R.state === 'loading' && <div style={{ marginTop: 14 }}><TLR rows={4} /></div>}
       <RunError err={R.state === 'error' ? R.err : ''} incomplete={R.incomplete} onOpenKey={onOpenKey} onRetry={R.canRetry ? R.retry : null} />
@@ -653,7 +696,7 @@ function WriteMode({ mood, platform, catId, brief, onOpenKey, idea, clearIdea, o
           <button className="ci-copybtn" style={btn({ height: 26 })} onClick={clearIdea}>✕ Remove</button>
         </div>
       )}
-      <window.AnalyzeButton mood={mood} onClick={() => briefReady(brief) && R.go({ userText, maxTokens: 3600, system: s })} loading={R.state === 'loading'}
+      <window.AnalyzeButton mood={mood} onClick={() => briefReady(brief) && R.go({ userText, maxTokens: 4000, system: s, tool: writeTool(platform) })} loading={R.state === 'loading'}
         estIn={window.estTokens(s, userText)} estOut={3600} label="Write the ad set" disabled={!briefReady(brief)} disabledHint="Describe what you're advertising first (a sentence is enough)." />
       {R.state === 'loading' && <div style={{ marginTop: 14 }}><TLR rows={5} /></div>}
       <RunError err={R.state === 'error' ? R.err : ''} incomplete={R.incomplete} onOpenKey={onOpenKey} onRetry={R.canRetry ? R.retry : null} />
@@ -844,8 +887,8 @@ function VisualMode({ mood, platform, catId, brief, onOpenKey, seed, setSeed }) 
         <label className="ci-label">Concept or copy to design around (empty = use the brief)</label>
         <textarea className="ci-textarea" style={{ minHeight: 72 }} value={seed} onChange={e => setSeed(e.target.value)} placeholder="Paste the hook and headline, or send an idea here from Ideas." />
       </div>
-      <window.AnalyzeButton mood={mood} onClick={() => ready && R.go({ userText, maxTokens: 2200, system: s })} loading={R.state === 'loading'}
-        estIn={window.estTokens(s, userText)} estOut={2200} label={isVideo ? 'Write the video storyboard & prompts' : 'Write the image prompts'} disabled={!ready} disabledHint="Add the brief or paste a concept first." />
+      <window.AnalyzeButton mood={mood} onClick={() => ready && R.go({ userText, maxTokens: 2400, system: s, tool: visualTool(isVideo) })} loading={R.state === 'loading'}
+        estIn={window.estTokens(s, userText)} estOut={2400} label={isVideo ? 'Write the video storyboard & prompts' : 'Write the image prompts'} disabled={!ready} disabledHint="Add the brief or paste a concept first." />
       {R.state === 'loading' && <div style={{ marginTop: 14 }}><TLR rows={3} /></div>}
       <RunError err={R.state === 'error' ? R.err : ''} incomplete={R.incomplete} onOpenKey={onOpenKey} onRetry={R.canRetry ? R.retry : null} />
       {d && (
@@ -983,7 +1026,7 @@ function CheckMode({ mood, plat, catId, brief, onOpenKey, prefill, clearPrefill 
       </div>
 
       <div style={{ marginTop: 16 }}>
-        <window.AnalyzeButton mood={mood} onClick={() => ready && R.go({ userText, maxTokens: 2400, system: s })} loading={R.state === 'loading'}
+        <window.AnalyzeButton mood={mood} onClick={() => ready && R.go({ userText, maxTokens: 2400, system: s, tool: CHECK_TOOL })} loading={R.state === 'loading'}
           estIn={window.estTokens(s, userText)} estOut={2400} label="Review with AI" disabled={!ready}
           disabledHint={plat === 'Meta' ? 'Write your primary text first.' : 'Add at least one headline and one description.'} />
       </div>
