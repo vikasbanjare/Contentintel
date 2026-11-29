@@ -80,7 +80,19 @@ Every other ratio above is an optional extra. The app lists them all, so the cho
   3. Lay out the copy in Claude HTML or Canva.
   4. Export.
 
-## 6. Gaps (not verified)
+## 6. Launch and export facts used by the app (r66)
+
+- **Meta learning phase:** "This usually occurs after about 50 results in the week after the ad set's last significant edit." Editing during learning resets it (facebook.com/business/help/112167992830700). This is official, and the Launch plan computes the budget needed from it. The kill and scale rules there are labelled as operator rules of thumb.
+- **Google Ads Editor CSV columns:**
+  - Headlines and descriptions: `Headline 1`…`Headline 15` (+ `Headline N position`) and `Description 1`…`Description 4`.
+  - Other columns: `Path 1`, `Path 2` (15 characters each), `Final URL`, `Campaign`, `Ad group` (support.google.com/google-ads/editor/answer/57747).
+  - The Write step exports an RSA file and a keywords file (`Keyword`, `Criterion Type`).
+- **Google sitelink text:** 25 characters (support.google.com/google-ads/answer/2375416), official. Sitelink description lines (35) and callouts (25) are the long-standing limits but were not re-read on this pass.
+- **UTM templates:**
+  - Meta: dynamic URL parameters `{{campaign.name}}`, `{{adset.name}}`, `{{ad.name}}`.
+  - Google: tracking template with `{lpurl}`, `{creative}` and `{keyword}`, with auto-tagging kept on.
+
+## 7. Gaps (not verified)
 
 - Meta hard maximums for primary text, headline and description, and the exact "See more" cut-off.
 - Meta per-placement truncation for Reels and Stories headlines.

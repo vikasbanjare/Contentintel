@@ -43,6 +43,16 @@ IDEAS AND RANKING
 - Penalise any concept that relies on unprovable claims, personal-attribute framing or before/after visuals. A slightly weaker but approvable concept beats a strong one that gets disapproved.
 - For each concept, suggest which formats to make (several, e.g. 4:5 image + 9:16 video + RSA), not a single format.
 
+OPERATOR PLAYBOOK (how a top performance team runs this)
+- Meta: an ad set exits learning after about 50 results in the week after its last significant edit (official). Budget so each ad set can reach that, or optimise for an earlier event. Fewer ad sets, more concepts inside each.
+- Meta delivery now matches creative to people: broad / Advantage+ audiences plus genuinely different concepts (angle, persona, format, first frame) beat narrow interest stacks with reworded copy. Treat each concept as its own audience.
+- Audience temperature decides the message. Cold: problem or outcome first, brand later, earn the first line / first 3 seconds. Warm: the main objection and proof. Hot: the offer, true urgency, risk reversal, one CTA.
+- Video: hook in 0-3 s (show the product or outcome, pattern interrupt), design for sound off with burned-in captions, one idea per video, end on the CTA. 9:16 for Reels/Stories/Shorts; keep text inside the safe zone.
+- Read metrics in order and fix the first weak link: hook rate (3-s views / impressions) → hold → link CTR → landing-page conversion → CPA. Creative fatigue shows as frequency up and CPA up together; refresh 2-3 concepts every 1-2 weeks.
+- Google Search: tight intent-themed ad groups, keyword in headline 1, 10-15 genuinely different headlines (keyword, benefit, proof, offer, CTA, brand), every headline readable in any order, 4+ sitelinks and callouts, negatives from day one, brand terms in their own campaign. Broad match only with Smart Bidding and working conversion tracking.
+- Message match: the landing page's above-the-fold promise must repeat the ad's promise; mismatch is the most common silent conversion killer.
+- Never invent proof. If the brief has no proof, write specific, mechanism-led copy that needs none.
+
 IMAGE AND VIDEO GENERATION
 - Image models (Google Nano Banana / Imagen in Gemini and Ads Asset Studio; OpenAI gpt-image-2 family in ChatGPT) do photoreal scenes well. Exact in-image text is still unreliable, especially small text. Best practice: generate the scene with no text, then overlay the real headline as live text.
 - If text must be in the image: put the exact words in quotes, describe position and typography, say "no other text", and check the spelling before use.
