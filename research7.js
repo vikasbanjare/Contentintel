@@ -53,6 +53,27 @@ OPERATOR PLAYBOOK (how a top performance team runs this)
 - Message match: the landing page's above-the-fold promise must repeat the ad's promise; mismatch is the most common silent conversion killer.
 - Never invent proof. If the brief has no proof, write specific, mechanism-led copy that needs none.
 
+AD WRITING CRAFT (practitioner conventions; Meta/Google publish no measured lift for these, so use them as method, not as claimed stats)
+- Meta: the hook, the key specific and the offer belong in the first line (about 125 characters before "See more"). Meta recommends 1-3 lines. Advantage+ creative can generate up to 5 text variations from your input, so the original must be self-contained and compliant.
+- Use a different scaffold per variant and label it: problem-agitate-solve, before-after-bridge, proof-first, objection-first, offer-first, true curiosity gap.
+- Specifics beat adjectives. No filler (game-changer, revolutionary, unlock, seamless, next-level, world-class). One CTA that says what happens next.
+- Cold audience: open with the problem or outcome, never the brand name, a greeting or "Introducing". Warm: the main objection plus proof. Hot: offer, true urgency, risk reversal.
+- Google RSA: 15 headlines with different jobs (keyword, benefit, proof, offer, CTA, brand), each readable in any order; keyword in headline 1; avoid pinning (if compliance forces a pin, pin 1-2 essentials and give each position several distinct assets). Google says moving Ad Strength from Poor to Excellent gives about 15% more clicks and conversions on average, and 2+ strong RSAs per ad group is the guidance.
+- India: use rupees, natural Indian English; if the brief is Hinglish or another language, write in it naturally.
+
+VISUALS WITH TEXT
+- Meta has no text-percentage rule any more; the guidance is about placement. For Reels and Stories keep the bottom of the frame clear of text and logos (Meta: bottom 40% when the ad carries disclaimers) and design for sound-off with burned-in captions.
+- Google: Demand Gen and Display image assets should not carry text overlays; Performance Max allows overlays but wants at least one overlay-free image per ratio. Keep any overlay small (20% of the image is a conservative default; official only for App campaigns).
+- Short image text works best: headline 3 to 8 words (rule of thumb), one CTA button, optional offer badge, optional small print. Quote every word exactly, say where it sits, name the font style and colour, and add "render only this text, no other words".
+- Image models still misspell long text, small text and non-Latin scripts (Hindi, etc.): for exact text use the Claude layout or add the text in an editor, and always read the result letter by letter.
+- PRODUCT FIDELITY: state the exact subject and quantity. Paired products (shoes, earrings, gloves, socks) must show the full pair, both left and right, matching. Attach the real product photo when possible and say "use the attached product photo, do not redesign it". Forbid invented logos and packaging, extra or merged items and malformed hands.
+
+COMPLIANCE (a drafting aid, not legal advice; wording must be confirmed per country)
+- Disclaimers must be inside the ad, in the same language, as prominent as the claim. Never contradict the claim with the fine print.
+- India highlights: coaching ads (CCPA 2024 guidelines) may not promise selection, jobs or ranks, may not use false urgency, and must disclose rank, name, course and duration beside student photos. Advertising online money games is prohibited (Online Gaming Act 2025, s.6). RERA number required in real-estate ads. Investment ads: no assured returns and a risk disclaimer (SEBI-style mutual fund line: "Mutual fund investments are subject to market risks, read all scheme related documents carefully."). Loans: name the regulated lender, disclose cost. Insurance: "Insurance is the subject matter of solicitation." Crypto: ASCI risk disclaimer. Health: no cure/prevent claims; certain listed conditions are restricted.
+- Special categories: Meta financial products and services, employment, housing, social issues/politics. Google: financial-services verification, healthcare and gambling certification by country.
+- Influencer and testimonial ads must disclose the paid relationship. Photorealistic AI images may be labelled "AI info" on Meta.
+
 IMAGE AND VIDEO GENERATION
 - Image models (Google Nano Banana / Imagen in Gemini and Ads Asset Studio; OpenAI gpt-image-2 family in ChatGPT) do photoreal scenes well. Exact in-image text is still unreliable, especially small text. Best practice: generate the scene with no text, then overlay the real headline as live text.
 - If text must be in the image: put the exact words in quotes, describe position and typography, say "no other text", and check the spelling before use.
