@@ -3,6 +3,7 @@
 Contents: Business/startup/finance case-study · Stock-market tips · Founder interview/podcast · Geo/series · Personal-finance interview · General Indian business explainer · Tech · Fitness · Food · Lifestyle · Education · Gaming · Travel · Comedy · Universal fallback
 
 ## How to use this file
+- These playbooks are written for the Indian business-finance style (rupee, Crore and Lakh figures, Indian references). Swap currency, references and devices for the user's market before using them.
 - Apply ONE playbook only when the idea clearly belongs to that niche. If it matches none, use the universal fallback at the end and the principles file.
 - Never import a niche's devices into another niche (for example a currency figure, founder cut-out, yellow highlight box or facecam corner).
 - Confidence: the first group of playbooks carries the sample sizes the corpus recorded (n=89, n=4, n=15, n=35, n=84, n≈82 mixed). Several come from a single creator or series; the stock-market playbook is explicitly low confidence (n=4, one creator, treat as a hypothesis). The Tech, Fitness, Food, Lifestyle, Education, Gaming, Travel and Comedy playbooks give no sample size: treat them as practitioner conventions. None are ranked by measured CTR.

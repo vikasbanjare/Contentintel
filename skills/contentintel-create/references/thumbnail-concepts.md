@@ -37,8 +37,10 @@ Quality boosters to add where relevant:
 - Text legibility: "ultra-bold [colour] text '[exact words]', high contrast against [background], readable at 120px".
 - Composition: "one clear focal point, strong figure-ground separation, rule of thirds, generous negative space".
 - Feed pop: "scroll-stopping at thumbnail size, bold contrasting palette, designed to pop against competing videos".
-End every prompt with the quality anchor: "professional thumbnail art-directed by a top creative studio, editorial photography quality, natural film grain, not an AI-generated look".
+End every prompt with the quality anchor: "professional thumbnail art-directed by a top creative studio, editorial photography quality, natural film grain, natural unretouched photograph".
 Three concepts should differ sharply: a refined take on the obvious concept, a different layout with the same subject and text, and a bold creative reinvention.
+
+(The quality anchor is worded as a positive natural-photograph description. Avoid putting the words "AI-generated look" in a prompt: naming it can invite it.)
 
 ## 3. The dual bar and aesthetic rules (research verbatim)
 
@@ -86,7 +88,7 @@ THUMBNAIL-SPECIFIC AESTHETIC ADDENDUM (applies to every upgrade prompt):
 - Faces: always real-photography language (85mm f/2.8, natural skin texture with pores, subtle asymmetry, soft directional key light, Portra-400-style true skin tones, candid micro-expression). Never "hyperrealistic/8K/perfect/flawless" — those CREATE the AI look.
 - Text: name the typeface style (Anton/Archivo-Black-style ultra-bold condensed for impact; Montserrat-ExtraBold-style geometric for premium), exact words in quotes, one outline OR one shadow, "professionally kerned, vector-sharp lettering". Max 2 typefaces.
 - Colour: state the 60-30-10 palette with named hex values and a named grade (teal-orange / golden-hour / high-key). Max 4 colours; skin tones never tinted.
-- End every prompt with: "professional thumbnail art-directed by a top creative studio, editorial photography quality, natural film grain — not an AI-generated look".
+- End every prompt with: "professional thumbnail art-directed by a top creative studio, editorial photography quality, natural film grain, natural unretouched photograph".
 
 ## 4. Pre-output checklist (see the checklist at the end of section 3)
 Run it on every prompt before you show it.

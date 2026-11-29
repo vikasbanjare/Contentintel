@@ -13,7 +13,7 @@ The regeneration prompt is an EDIT of the user's ACTUAL thumbnail, never a new d
 
 
 ## 2. Example regeneration prompts (copy, tweak the specifics)
-These illustrate the "improve THIS thumbnail" style for an edit workflow where the user attaches their thumbnail. Hypothetical examples with the sample figures from the app, not real client data. Change every specific to the user's own real subject, text and numbers.
+These illustrate the "improve THIS thumbnail" style for an edit workflow where the user attaches their thumbnail. They also work as structure for a standalone prompt when the user has no thumbnail yet: drop the "Improve THIS thumbnail" and "keep" wording and describe the finished result in the same order (subject, position, text, background, devices), using the section 3 structure. Hypothetical examples with the sample figures from the app, not real client data. Change every specific to the user's own real subject, text and numbers.
 
 ### Business case-study
 Improve THIS thumbnail: keep the founder photo, cut them out cleanly on the right third with rim light, smiling at camera. Background: the company's real storefront on a bright sky-blue sky with a faint upward green growth line. Bottom-left, two lines: '₹900 Crore' in big serif-italic white + 'Cloud Kitchen Factory' in bold sans. Draw a hand-drawn curved white arrow from the number to the founder. Add a small black '100K+ VIEWS' pill top-right. Keep the real brand logo as a tilted badge near the subject.

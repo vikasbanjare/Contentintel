@@ -13,6 +13,7 @@ The blank-page fixer. Given a topic, deliver one complete package the creator ca
 - This is creative generation for a creator, not journalism. Still, never state an unverified number, date, statistic, quote or "latest" claim as hard fact (see step 3), because the creator publishes this to real viewers.
 - Language: detect the topic's own language and write everything in it. English topic, English output; Hindi or Hinglish topic, match it. If unclear, simple English (or Hinglish for an Indian topic). Do not ask which language.
 - Never invent proof, reviews, numbers or guarantees to make a script sound strong.
+- Finance or health topics: general educational content needs only a one-line "educational, not advice" note. Detailed rules apply to claims, returns, product promotion or ads; for ads use `contentintel-ads`.
 
 ## Inputs (infer anything missing)
 
@@ -30,13 +31,13 @@ A topic is not a take. Choose a non-obvious angle before writing: invert the ass
 ### 2. Write 5 hooks, each scored honestly
 - One short spoken line each, about 14 words at most, with ONE concrete specific that lands in 2-3 seconds. No Hi / Today / In this video / So / Welcome, no definitions, no CTA.
 - Use a different force for each: curiosity, contrarian, emotional tension, specificity, subtle authority (and story). Label each with a type: Curiosity, Contrarian, Emotional, Specific, Authority or Story.
-- Score each as a harsh checker would: long, vague or slow is 40-60; decent is 65-78; only a tight, specific, tension-driven one-liner is 85+. Do not inflate, because the script checker will re-grade them and the creator will lose trust in scores that do not hold up.
+- Score each as a harsh checker would: long, vague or slow is 40-60; decent is 65-78; only a tight, specific, tension-driven one-liner is 85+. Always deliver the best hook found even if it scores below 85; never inflate it, and say what is missing. Do not state a minimum score. Do not inflate, because the script checker will re-grade them and the creator will lose trust in scores that do not hold up.
 - Give a one-line reason per hook. Adapt templates from the swipe file with real specifics filled in, never leave placeholders.
 - Never write hype ("INSANE", "you won't believe", "game-changer", "watch till the end") or manufactured shock. A hook must stay true to what the script delivers.
 Open `references/hook-craft.md` for the rules and `references/hook-swipe-file.md` for templates.
 
 ### 3. Verify facts before building on them
-If the topic touches real events, numbers, names or current trends, search the web first (if search is available) and ground the script in what you find. List the real sources you used (3-6 where possible, real URLs only, never guessed). If you cannot verify, do not refuse: treat the topic as the creator's stated premise, use soft framing ("reportedly", "around"), drop the fragile specific, and say in your reply which parts are unverified. A vague-but-true line beats a specific-but-fabricated one.
+If the topic touches real events, numbers, names or current trends, search the web first (if search is available) and ground the script in what you find. List the real sources you used (3-6 where possible, real URLs only, never guessed). If you cannot verify, do not refuse: treat the topic as the creator's stated premise, use soft framing ("reportedly", "around"), drop the fragile specific, and say in your reply which parts are unverified. Arithmetic the creator states as their own premise (for example their own savings figures) needs no external check, but if it does not add up, flag it in one line before building on it. Checkable external claims (events, prices, rules, statistics) do need checking. A vague-but-true line beats a specific-but-fabricated one.
 
 ### 4. Write the draft script (about 110-150 words)
 - Open with the highest-scoring hook, word for word and just as short.
@@ -52,9 +53,9 @@ Five different angles (for example curiosity, specific numbers, contrarian, ques
 
 ### 6. Write 3 thumbnail concepts, each with an image prompt
 - Each concept: a one-line idea plus a full prompt that works standalone.
-- Follow the aesthetic rules: real-photo language for faces (85mm, natural skin texture, asymmetry, soft key light), named typeface style with exact words (2-4 words, legible at 120px), 60-30-10 palette with a named grade, one focal point, quality anchor at the end. Avoid "hyperrealistic", "8K", "perfect face".
+- Follow the aesthetic rules: real-photo language for faces (85mm, natural skin texture, asymmetry, soft key light), named typeface style with exact words (2-4 words, legible at 120px), 60-30-10 palette with a named grade, one focal point, quality anchor at the end (the natural-photograph wording in `references/thumbnail-concepts.md`, not wording that names an AI look). Avoid "hyperrealistic", "8K", "perfect face".
 - Make the three differ sharply: a refined obvious concept, a new layout, a bold reinvention.
-- If a reference photo was supplied, describe that real person in each prompt and add: "attach this same photo when generating so it stays the real person." If none, remind them they can add their photo for an accurate likeness.
+- If the photo cannot be seen (no image supplied or not viewable), use [bracketed placeholders] for the creator's look, such as [hair], [age range], [clothing], and tell the user to fill them. If a reference photo was supplied, describe that real person in each prompt and add: "attach this same photo when generating so it stays the real person." If none, remind them they can add their photo for an accurate likeness.
 - Note that image models often misspell long or non-Latin text: advise adding exact text in an editor.
 Open `references/thumbnail-concepts.md`.
 

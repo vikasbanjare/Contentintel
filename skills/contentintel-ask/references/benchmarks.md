@@ -27,7 +27,7 @@ Quote a benchmark only with its label. "Corpus" means it comes from the ContentI
 | Hashtags | 3-5 targeted; treat as topic labels, not reach hacks | attributed (Instagram) |
 | Stories per session | 5-7 maximum; views drop after the 5th | attributed |
 | Reposts | 10+ in 30 days excludes an account from recommendations | attributed policy |
-| Brand-deal floor (India) | 1,000-2,000 INR per 10K followers per Reel; about 100 USD per 10K in the US | unverified |
+| Brand-deal floor (India) | 1,000-2,000 INR per 10K followers per Reel; about 100 USD per 10K in the US. Old; search current rates and treat this as a floor, not a quote | unverified |
 | Thumbnail text | 4 words or fewer, readable at 120 px; face at 30% or more of the frame | practitioner |
 
 ## 3. Not covered

@@ -11,10 +11,12 @@ Turns one video (title, summary, script or transcript) into copy that is ready t
 
 - Video title or one-line topic (required).
 - Script or transcript if available (best input: the more real content, the more specific the copy). A timed transcript (SRT or "0:42 text" lines) also enables chapters.
-- Target platforms. If not stated, default to YouTube, Instagram and TikTok.
+- Target platforms. If not stated, default to YouTube and Instagram, and add TikTok only if it was asked for.
 - Optional: niche, audience, region, the creator's voice and any link or CTA they want used.
 
 If there is no transcript, work from the title and summary, say so in one line, and do not invent details, numbers or quotes. If chapters or SRT are requested without timestamps, ask for the timed transcript or the video's timings; never make timestamps up.
+
+If the transcript is much shorter than the stated video length, say so in the Verdict and state what the output is based on (only the part supplied).
 
 ## Workflow
 
@@ -32,8 +34,8 @@ If there is no transcript, work from the title and summary, say so in one line, 
 | Platform | Output |
 |---|---|
 | YouTube description | 2-3 sentence SEO opener with the main keywords in line 1 (keyword in the first 2 lines); a short "What you'll learn" bullet list using real points from the content; CTA (subscribe / watch next); timestamps if relevant; a links placeholder. |
-| Instagram / Reels caption | Hook on line 1, under 125 chars before the fold (research KB says aim for a first line of 7 words or fewer); 2-3 body lines with emotion + value + CTA; 5-8 relevant emojis scattered naturally. Keyword phrase in the first line (Instagram reads captions like search copy). |
-| TikTok caption | 150 characters max in total, conversational, 3-5 relevant trend hashtags inline. |
+| Instagram / Reels caption | Hook on line 1, under 125 chars before the fold (research KB says aim for a first line of 7 words or fewer); 2-3 body lines with emotion + value + CTA; emojis scaled to length: 5-8 for a long caption, 2-4 for a short Reel caption (this skill's own judgement, not a platform rule). Keyword phrase in the first line (Instagram reads captions like search copy). |
+| TikTok caption (only if TikTok was requested, as with LinkedIn/X) | 150 characters max in total, conversational, 3-5 relevant trend hashtags inline. |
 | LinkedIn post | Professional angle, insight or story hook, 3 short paragraphs, 3-5 hashtags at the end. No hype. |
 | X / Twitter thread | Tweet 1 is a strong hook under 280 chars; 3-5 follow-up tweets expanding the key point. |
 | Hashtag block | YouTube: 8-12 tags, no # symbol. Instagram: the app's output spec says 20-25 tags with #, but the platform research (Mosseri-era data) says hashtags are minor topic signals and 3-5 targeted ones beat 20-30 generic ones. Give the 3-5 best first and mark the rest as optional. TikTok: 5-7 trend tags with #. |
@@ -78,6 +80,8 @@ Overall: average of the three. Weak hooks pull it down; do not round up.
 The single most important tip to maximise reach with these captions.
 ```
 
+Score scale (this skill's own, not a platform metric): 90+ publish as is, 70-89 minor edits, 50-69 weak, below 50 rewrite.
+
 Keep the scores honest. A caption with a generic first line is a 55, not an 80. If no transcript was given, cap Hook strength at what the title alone justifies.
 
 ## Rules that matter, and why
@@ -88,6 +92,10 @@ Keep the scores honest. A caption with a generic first line is a 55, not an 80. 
 - **Conditional compliance.** Add a disclaimer or disclosure note only when the topic needs it (finance, health, legal, gambling, paid promotion). Do not add compliance notes to ordinary content.
 - **Muted viewers.** Most short-form viewers watch with sound off, so on-screen captions matter and the first caption should be 7 words or fewer.
 - **Niche playbooks apply only when the content clearly belongs to that niche.**
+- **No em dashes** in any output. Use periods, commas, colons or parentheses.
+- **SRT timing from a transcript is an estimate.** Use the speaking rates in `references/platform-rules.md` (Hindi about 130 wpm, Hinglish about 140, English about 150), say in the output that cue times are estimated, and always run `scripts/srt_check.py` on the SRT before delivering it.
+- **Numbers must reconcile.** If figures the user gives (prices, returns, counts) do not add up, flag it in one line before using them; do not silently fix or repeat them.
+- **Finance or health content.** A one-line "educational, not advice" note is enough for general guidance. Detailed rules apply to claims, returns, product promotion or ads; for ads use `contentintel-ads`.
 - **Do not stuff.** No hashtag spam, no emoji walls. Relevance is what the platform reads.
 
 ## When to read which reference

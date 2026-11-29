@@ -17,6 +17,23 @@ Accepted field names (case-insensitive, first match wins):
 
 Usage:
   python3 channel_metrics.py videos.json [--subs 120000] [--now 2026-11-29] [--format text|json]
+                             [--group-by channel] [--label NAME]
+
+  --group-by FIELD  one combined file with a FIELD column (e.g. channel) gives one full report per
+                    value. --subs is not applied to groups (subscriber counts differ); a per-row
+                    subs / subscribers column is used if present.
+  --label NAME      names a single-channel report (e.g. "Me" or a rival's name).
+
+Changes from the app (all deliberate):
+- Median of an even number of values is the conventional average of the two middle values
+  (the app used the upper-middle value, which overstated it).
+- Posting day reports ties ("Tuesday and Saturday tied at 4") instead of a single winner.
+- Growth momentum (newest half vs oldest half, raw views) is now paired with age-adjusted
+  velocity (views/day) for the same two halves; a one-line caution prints when they disagree,
+  because young videos have had less time to collect views.
+- The gap pattern (min / median / max days between posts) is reported next to the average gap,
+  since an average hides bursty posting.
+- The negative-framing title pattern matches plurals (mistake, mistakes).
 
 Deliberate differences from the app: content-pillar tokenisation is Unicode-aware
 (the app only keeps a-z0-9, so Hindi/other-script titles produced no pillars; non-ASCII words of 2+ characters are kept here);
@@ -90,7 +107,7 @@ def parse_date(v, age_days, now):
     return None
 
 
-def load(path, now):
+def load(path, now, group_by=None):
     with open(path, encoding='utf-8-sig') as f:
         text = f.read()
     if path.lower().endswith('.json') or text.lstrip().startswith(('[', '{')):
@@ -107,6 +124,8 @@ def load(path, now):
             'comments': num(pick(r, ['comments', 'commentCount', 'comment_count'])),
             'dur': dur_secs(pick(r, ['duration', 'length'])),
             'date': parse_date(pick(r, ['published', 'publishedAt', 'date', 'upload_date']), pick(r, ['age_days']), now),
+            'group': str(pick(r, [group_by])) if group_by and pick(r, [group_by]) is not None else None,
+            'subs': num(pick(r, ['subs', 'subscribers', 'subscriber_count'])),
         })
     return vids
 
@@ -115,13 +134,26 @@ def mean(a):
     return sum(a) / len(a) if a else 0
 
 
+def median(a):
+    """Conventional median: average of the two middle values for an even count."""
+    s = sorted(a)
+    n = len(s)
+    if not n:
+        return 0
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
+
+
 def channel_metrics(vids):
     if not vids:
         return None
     dated = sorted([v for v in vids if v['date']], key=lambda v: v['date'], reverse=True)
     dates = [v['date'] for v in dated]
     gap = ppm = ppw = None
+    gap_pattern = None
     if len(dates) >= 2:
+        gaps = [(dates[i] - dates[i + 1]).total_seconds() / 86400 for i in range(len(dates) - 1)]
+        gap_pattern = dict(min=jsround(min(gaps) * 10) / 10, median=jsround(median(gaps) * 10) / 10,
+                           max=jsround(max(gaps) * 10) / 10)
         span = (dates[0] - dates[-1]).total_seconds() / 86400
         gap = jsround(span / (len(dates) - 1))
         if span > 0:
@@ -132,7 +164,14 @@ def channel_metrics(vids):
     for d in dates:
         dc[(d.weekday() + 1) % 7] += 1
         hc[d.hour] += 1
-    top_day = DAYS[dc.index(max(dc))] if dates else None
+    top_days = [DAYS[i] for i, c in enumerate(dc) if dates and c == max(dc)]
+    top_day_count = max(dc) if dates else 0
+    if not top_days:
+        top_day = None
+    elif len(top_days) == 1:
+        top_day = top_days[0]
+    else:
+        top_day = ' and '.join([', '.join(top_days[:-1]), top_days[-1]] if len(top_days) > 2 else top_days) + f' tied at {top_day_count}'
     day_dist = ', '.join(f'{DAYS[i]}({c})' for i, c in enumerate(dc) if c)
     th = hc.index(max(hc)) if dates else 0
     if dates and not any(hc[1:]) and hc[0] == len(dates):
@@ -152,7 +191,7 @@ def channel_metrics(vids):
         out['avgEngRate'] = jsround(mean(rates) * 100) / 100
     durs = [v['dur'] for v in vids if v['dur'] > 0]
     out.update(
-        avgGapDays=gap, postsPerMonth=ppm, postsPerWeek=ppw, topDay=top_day, dayDist=day_dist,
+        avgGapDays=gap, gapPattern=gap_pattern, topDays=top_days, topDayCount=top_day_count, postsPerMonth=ppm, postsPerWeek=ppw, topDay=top_day, dayDist=day_dist,
         timeSlot=slot, avgDurSecs=jsround(mean(durs)) if durs else 0,
         shorts=len([d for d in durs if d <= 60]),
         mids=len([d for d in durs if 60 < d <= 600]),
@@ -166,7 +205,7 @@ PATTERNS = [
     ('Has a number', lambda t: re.search(r'\d', t)),
     ('Question', lambda t: '?' in t),
     ('How/Why/What', lambda t: re.search(r'^(how|why|what|when)\b', t, re.I)),
-    ('Negative framing', lambda t: re.search(r"\b(mistake|wrong|fail|worst|stop|never|avoid|don.?t)\b", t, re.I)),
+    ('Negative framing', lambda t: re.search(r"\b(mistakes?|wrong|fail(s|ed|ure|ures)?|worst|stop|never|avoid|don.?t)\b", t, re.I)),
     ('Power word', lambda t: re.search(r'\b(secret|never|always|best|worst|truth|only|revealed|shocking|proven|ultimate|free|nobody|everyone)\b', t, re.I)),
     ('Bracket/qualifier', lambda t: re.search(r'[\[(].+[\])]', t)),
     ('Year', lambda t: re.search(r'20\d\d', t)),
@@ -239,7 +278,8 @@ def deep(vids, now):
         return None
     views = [v['views'] for v in wv]
     mu = mean(views)
-    median = sorted(views)[len(views) // 2]
+    med = median(views)
+    median_views = jsround(med)
     like_rate = jsround(mean([v['likes'] / max(1, v['views']) for v in wv]) * 10000) / 100
     comm_rate = jsround(mean([v['comments'] / max(1, v['views']) for v in wv]) * 10000) / 100
     vel = []
@@ -258,11 +298,23 @@ def deep(vids, now):
     oa = jsround(mean([v['views'] for v in old])) if old else 0
     pct = jsround((ra / oa - 1) * 100) if oa > 0 else 0
     trend = 'Growing' if pct > 20 else 'Declining' if pct < -20 else 'Flat'
-    bo = sorted([v for v in wv if v['views'] > median * 2.5], key=lambda v: -v['views'])[:3]
-    return dict(medianViews=median, likeRate=like_rate, commentRate=comm_rate, avgViewsPerDay=avg_vpd,
+
+    def vpd(v):
+        return v['views'] / max(1.0, (now - v['date']).total_seconds() / 86400)
+    rv = jsround(mean([vpd(v) for v in rec])) if rec else 0
+    ov = jsround(mean([vpd(v) for v in old])) if old else 0
+    vpct = jsround((rv / ov - 1) * 100) if ov > 0 else 0
+    vtrend = 'Growing' if vpct > 20 else 'Declining' if vpct < -20 else 'Flat'
+    caution = None
+    if vtrend != trend:
+        caution = (f'Momentum says {trend} ({pct:+d}% raw views) but age-adjusted velocity says {vtrend} '
+                   f'({vpct:+d}% views/day): the newest videos are young, so judge by views/day.')
+    bo = sorted([v for v in wv if v['views'] > med * 2.5], key=lambda v: -v['views'])[:3]
+    return dict(medianViews=median_views, likeRate=like_rate, commentRate=comm_rate, avgViewsPerDay=avg_vpd,
                 topVelocity=dict(title=tv[0]['title'], vpd=jsround(tv[1])), consistency=consistency, cv=jsround(cv * 100) / 100,
                 momentum=dict(recentAvg=ra, olderAvg=oa, pct=pct, trend=trend),
-                breakouts=[dict(title=v['title'], views=v['views'], multiple=jsround(v['views'] / median * 10) / 10) for v in bo],
+                velocity=dict(recentVpd=rv, olderVpd=ov, pct=vpct, trend=vtrend, caution=caution),
+                breakouts=[dict(title=v['title'], views=v['views'], multiple=jsround(v['views'] / med * 10) / 10) for v in bo],
                 pillars=pillars(vids))
 
 
@@ -278,6 +330,9 @@ def text_report(mx, tp, fp, dp, subs):
     L.append('=== POSTING BEHAVIOUR ===')
     if mx['postsPerMonth'] is not None:
         L.append(f'Frequency: ~{mx["postsPerMonth"]} videos/month (~{mx["postsPerWeek"]}/week); avg gap {mx["avgGapDays"]} days')
+        g = mx.get('gapPattern')
+        if g:
+            L.append(f'Gap pattern (days between posts): min {g["min"]}, median {g["median"]}, max {g["max"]}' + ('  <- bursty: average gap misleads' if g['max'] > 3 * max(g['median'], 1) else ''))
     L.append(f'Most active day: {mx["topDay"]}  |  distribution: {mx["dayDist"]}  |  typical slot: {mx["timeSlot"]}')
     L.append('=== PERFORMANCE ===')
     L.append(f'Avg views {fmt(mx["avgViews"])} | likes {fmt(mx["avgLikes"])} | comments {fmt(mx["avgComments"])} | engagement {mx["avgEngRate"]}% ((likes+comments)/views)')
@@ -291,6 +346,10 @@ def text_report(mx, tp, fp, dp, subs):
         L.append('=== COMPUTED INTELLIGENCE ===')
         m = dp['momentum']
         L.append(f'Growth momentum: {m["trend"]} (recent avg {m["recentAvg"]} vs older {m["olderAvg"]}, {m["pct"]:+d}%)')
+        ve = dp['velocity']
+        L.append(f'Age-adjusted velocity: {ve["trend"]} (recent half {ve["recentVpd"]} views/day vs older half {ve["olderVpd"]}, {ve["pct"]:+d}%)')
+        if ve['caution']:
+            L.append('CAUTION: ' + ve['caution'])
         L.append(f'View consistency: {dp["consistency"]} (CV {dp["cv"]}); median {dp["medianViews"]}; velocity {dp["avgViewsPerDay"]} views/day')
         L.append(f'Like rate {dp["likeRate"]}% | comment rate {dp["commentRate"]}%')
         if dp['pillars']:
@@ -304,30 +363,49 @@ def text_report(mx, tp, fp, dp, subs):
     return '\n'.join(L)
 
 
+def analyse(vids, now):
+    return channel_metrics(vids), title_patterns(vids), format_perf(vids), deep(vids, now)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('file')
-    ap.add_argument('--subs', type=int, default=0, help='channel subscriber count')
+    ap.add_argument('--subs', type=int, default=0, help='channel subscriber count (not applied with --group-by)')
     ap.add_argument('--now', default=None, help='reference date YYYY-MM-DD (default: today)')
     ap.add_argument('--format', choices=['json', 'text'], default='text')
+    ap.add_argument('--group-by', default=None, metavar='FIELD', help='one report per value of FIELD (e.g. channel)')
+    ap.add_argument('--label', default=None, help='name for a single-channel report')
     a = ap.parse_args()
     now = datetime.fromisoformat(a.now) if a.now else datetime.now()
     try:
-        vids = load(a.file, now)
+        vids = load(a.file, now, a.group_by)
     except (OSError, ValueError) as e:
         sys.exit(f'could not read {a.file}: {e}')
     if not vids:
         sys.exit('no videos found in input')
-    mx = channel_metrics(vids)
-    tp, fp, dp = title_patterns(vids), format_perf(vids), deep(vids, now)
-    if a.format == 'json':
-        def default(o):
-            return o.isoformat() if isinstance(o, datetime) else str(o)
-        print(json.dumps(dict(metrics=mx, titlePatterns=tp, formatPerformance=fp, deep=dp), default=default, ensure_ascii=False, indent=2))
+    if a.group_by:
+        groups = {}
+        for v in vids:
+            groups.setdefault(v['group'] or '(no ' + a.group_by + ')', []).append(v)
     else:
-        print(text_report(mx, tp, fp, dp, a.subs))
-    if len(vids) < 10:
-        print(f'\nNOTE: only {len(vids)} videos - treat trends and patterns as weak signals.', file=sys.stderr)
+        groups = {a.label or 'channel': vids}
+
+    def default(o):
+        return o.isoformat() if isinstance(o, datetime) else str(o)
+    results, texts = {}, []
+    for name, gv in groups.items():
+        subs = a.subs if not a.group_by else max([v['subs'] for v in gv] or [0])
+        mx, tp, fp, dp = analyse(gv, now)
+        results[name] = dict(metrics=mx, titlePatterns=tp, formatPerformance=fp, deep=dp, videos=len(gv))
+        head = f'##### {name} ({len(gv)} videos) #####\n' if (a.group_by or a.label) else ''
+        texts.append(head + text_report(mx, tp, fp, dp, subs))
+        if len(gv) < 10:
+            print(f'NOTE: {name}: only {len(gv)} videos - treat trends and patterns as weak signals.', file=sys.stderr)
+    if a.format == 'json':
+        out = results if a.group_by else dict(label=a.label, **next(iter(results.values())))
+        print(json.dumps(out, default=default, ensure_ascii=False, indent=2))
+    else:
+        print('\n\n'.join(texts))
 
 
 if __name__ == '__main__':

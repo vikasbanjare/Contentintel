@@ -8,7 +8,7 @@ description: Live platform and trend intelligence digest for creators and market
 Run a real web-research sweep and report what changed, why it matters and what to do now, with sources. This skill exists because platform facts go stale fast: never answer from memory when the user wants to know what is current.
 
 ## Core rule
-Search for current information. Do not trust remembered text, including the dated baseline in `references/baseline-as-of-mid-2026.md`. If you have no web search or fetch tool in this session, say you cannot produce a live digest, offer the dated baseline clearly labelled as dated and unverified, and ask whether the user can paste sources.
+Search for current information. Do not trust remembered text, including the dated baseline in `references/baseline-as-of-mid-2026.md`. If you have no web search or fetch tool in this session, say plainly you cannot produce a live digest, mark claims "unverified (no search available)", and deliver the dated baseline clearly labelled as baseline (not new). Only after delivering it, offer that the user can paste a source to confirm one item. Never make the digest depend on the user supplying sources.
 
 ## Workflow
 
@@ -27,15 +27,18 @@ Always-on monitoring: this skill is on-demand. A chat cannot watch 24/7. If the 
 INTELLIGENCE DIGEST - <date> - window: <last 30 days or custom> - scope: <domains>
 
 ## <Domain name>
-1. [IMPACT: high|medium|low] <Headline>  [Official | Reported | Study | Creator report]
+1. [IMPACT: high|medium|low] <Headline>  [Official | Official via press | Reported | Study | Vendor or blog | Creator report]
    What changed: 1-2 sentences, with dates and the scope (platform, surface, country, live or rolling out).
    Why it matters: 1 sentence for a creator.
    Do this: 1 sentence, a concrete action. For a "watch" item write "Watch: ..." instead.
    Source: <outlet or platform page> <link> (published <date>)
 ...
 
+## Still relevant but not new
+- <important item older than the window> (dated <date>): one line on why it still matters. Never present these as new.
+
 ## Not confirmed / ignore for now
-- <speculation or single-source claims>, labelled as such, with why.
+- <speculation, recycled or undated posts, single-source claims>, labelled as such, with the reason.
 
 ## Guidance for your next work (distilled)
 Thumbnail: 2-4 sentences (or "nothing new")
@@ -48,10 +51,12 @@ Freshness: swept on <date>; re-run after <date + 7 days> for decisions that matt
 ## Rules and why
 
 - **Only found, credible items.** An invented update can cost a creator weeks of misdirected effort. Never invent updates, dates, numbers or names.
+- **Be sceptical of "the algorithm changed" claims.** Trace each to an official source or a named study. Recycled or undated posts go under the short "ignore" list with the reason.
 - **Official beats reported beats rumour.** Keep these visibly separate. Speculation never goes in the action list.
 - **Date everything.** A stale item presented as news is the most common failure of trend digests.
-- **Be honest about gaps.** If you could not verify, say so. Never ask the user to supply the sources.
+- **Be honest about gaps.** If you could not verify, say so. Do not ask the user to supply sources; find them or state that none were found.
 - **Actionable and durable.** Keep what will matter for weeks. Drop one-day news. Merge duplicates.
+- **Optional regional or regulatory domain.** Only when the niche is finance (for example Indian finance creators), offer regulator announcements (such as from the securities regulator) as an extra domain; they can matter more than platform changes. Search for them; never invent rules.
 - **AI tool items get a verdict**: adopt now or wait, with reasons (quality, cost, platform AI-disclosure rules).
 - **Adapt to the user's region and language.** Policy and monetisation differ by country. Reply in the user's language (Hindi stays Hindi, Hinglish stays Hinglish).
 - **No guarantees.** Say what a change might mean, not that it will boost reach.

@@ -6,4 +6,4 @@
 
 See `INSTALL.md` for the list, install steps and caveats. Each skill folder is a standard skill: `SKILL.md` plus `references/` and optional `scripts/`.
 
-Checks that were run: frontmatter and structure validation on all 16, a secret scan, a 60-phrase comparison of `contentintel-ads/scripts/ads_lint.py` against the app's rules (0 differences), 17 unit tests for the ads lint script, and four end-to-end test runs (shoe ad, finance ad, Hinglish reel script, titles plus thumbnail) whose findings were fixed.
+Checks that were run: frontmatter and structure validation on all 16, a secret scan over every file and every packaged archive, a 60-phrase comparison of `contentintel-ads/scripts/ads_lint.py` against the app's rules (0 differences), unit tests for the ads lint script and the channel metrics script (17 each), and end-to-end runs of every skill on a realistic request by a fresh agent following only the skill. Findings were fixed, and the riskiest fixes were re-run. Test data was invented.

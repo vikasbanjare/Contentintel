@@ -5,7 +5,9 @@ Contents: 1. Classify every claim · 2. Verification steps · 3. Red flags · 4.
 The source app's rule: use only developments found via real search from credible sources and prefer OFFICIAL announcements and credible industry reporting; ignore speculation. The classification and checklist below make that rule concrete (written for this skill; they are not quoted from the app).
 
 ## 1. Classify every claim with one tag
+- **Official via press**: an official announcement you saw only through a news outlet (not opened on the platform's own page). Say so.
 - **Official**: the platform itself (its newsroom, help centre, creator blog or channel, a named executive on the record, official creator-update videos, policy pages).
+- **Vendor or blog**: secondary commentary or vendor posts; weaker than Reported.
 - **Reported**: a reputable industry outlet that cites a primary source or reproduces a document. Name the outlet.
 - **Study/data**: a named study, report or dataset with an author or company and a sample description. Note sample size and whether it is third-party.
 - **Creator report**: individual creators describing what they see. Evidence of an effect, not proof of a rule.
