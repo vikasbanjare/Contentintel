@@ -99,3 +99,72 @@ Every other ratio above is an optional extra. The app lists them all, so the cho
 - Official confirmation of the 14/35/6% Stories/Reels safe zone (only third-party guides read).
 - Google pages not read: alcohol, healthcare, political, trademark, misrepresentation, unacceptable business practices, and the capitalisation/punctuation sub-pages.
 - Google Demand Gen 9:16 image spec on the official page.
+
+## 8. Ad writing craft (r68 research)
+
+Confidence tags: **official** (platform page), **practitioner** (industry source), **unverified**.
+
+- **Meta length:** primary text of 125 characters and 1-3 lines is recommended. Truncation depends on placement and device. (official, facebook.com/business/help/223409425500940)
+  - The Ads Guide gives a 27-character headline for Facebook Feed. The Help Center text page lists 40. The app uses 27, the stricter figure.
+- **Advantage+ text variations:** up to 5 variations of primary text and headline from your input. (official)
+  - Claims that Advantage+ also rewrites text inside images came from a single practitioner source. They are **unverified** and not used in the app.
+- **Google RSA guidance:**
+  - Unique headlines across angles; repetition lowers Ad Strength. Avoid pinning. (official, support.google.com/google-ads/answer/9921843 and 6167122)
+  - Google states about 15% more clicks and conversions on average from Poor to Excellent Ad Strength, and recommends 2 or more RSAs rated Good or Excellent per ad group. (official/platform data)
+  - The headline mix (keyword, benefit, proof, offer, CTA, brand) is a **practitioner** convention, used as a soft checklist.
+- **No measured lift found** from Meta or Google for these, so they are applied as method only, not claimed as proven:
+  - hook types, emoji, numbers, questions, social proof
+  - PAS/AIDA/BAB frameworks, reading level
+  - Hinglish or vernacular copy
+- **Hook rate** (3-second views ÷ impressions): about 20-25% decent, 30%+ strong, under 15% weak (practitioner). One dataset found it did not predict top spenders, so use it as a diagnostic.
+
+## 9. Visuals with text (r68 research)
+
+- Meta no longer has a text-percentage rule. Guidance is about placement. (practitioner summary of Meta's text-overlay page)
+- **Reels/Stories:** Meta's own page says to keep the bottom 40% free of text and logos when the ad carries disclaimers (official, facebook.com/business/help/980593475366490). Meta's Reels guidance says 85% of videos on social are watched without sound (snippet only, re-verify).
+- **Google image assets:**
+  - Demand Gen/Display: text and logo overlays should be avoided.
+  - Performance Max: overlays allowed, but include one overlay-free image per ratio. (official, support.google.com/adspolicy/answer/10347108)
+  - The "20% of the image" overlay limit is official for App campaigns only. The app uses it as a conservative default.
+- **OpenAI image models (official cookbook):**
+  - Put literal text in quotes.
+  - Specify font style, size, colour and placement.
+  - Use medium or high quality for small text.
+  - Check spelling.
+- **Google Nano Banana (official guide):** quote the words, name the font style, edit conversationally. Google's own tips list text rendering among current limitations, so always verify.
+- **Non-Latin scripts** (Hindi, etc.): no vendor accuracy claims found. The app warns and recommends the Claude layout (exact text) for these.
+- **Product accuracy:** this was a product bug. Prompts previously let the model choose the subject, so a pair of shoes could come out as one shoe. The app now sends an explicit SUBJECT line with a paired-product rule, optional product photo, and a quality checklist.
+- **No sourced performance data** was found for layout patterns, UGC vs polished, CTA button style, or video vs static. These are used as templates, not claims.
+
+## 10. Compliance and disclaimers (r68 research; NOT legal advice)
+
+Most wording below came from prior knowledge, not primary-source reading, and is labelled **suggested, confirm with a lawyer** in the app.
+
+**Verified on official or regulator sources:**
+- **India coaching ads (CCPA 2024 guidelines):**
+  - No guaranteed selection, job or rank claims; no false urgency.
+  - Rank, name, course and duration must be disclosed beside student photos.
+  - Written consent is needed for testimonials.
+  - Disclaimers must be prominent and in the same font as the claim.
+  - Source: ccpa.doca.gov.in, PIB PRID=2073013.
+- **India online money gaming:** the Promotion and Regulation of Online Gaming Act 2025, s.6, prohibits advertising online money games (meity.gov.in). The app blocks generation for the gaming category when the market is India.
+- **Meta special ad categories** (financial products and services, employment, housing, social issues/politics). The financial category was mandatory for US advertisers from 2025-01-21.
+- **Standard Indian mutual fund line:** "Mutual fund investments are subject to market risks, read all scheme related documents carefully." (practitioner-confirmed; older SEBI circulars use different wording)
+
+**From prior knowledge, confirm before relying on them:**
+- **RERA number in real-estate ads.**
+- **Insurance line:** "Insurance is the subject matter of solicitation."
+- **ASCI risk disclaimer for crypto/virtual digital assets.**
+- **RBI digital-lending ad content** (lender name, APR, fees).
+- **FSSAI, AYUSH and Drugs and Magic Remedies Act** limits on health claims (54 listed conditions).
+- **ASCI/CCPA influencer disclosure** rules and the Consumer Protection Act 2019 penalties.
+- **FTC** endorsement and earnings-claim rules (US).
+- **Meta/Google placement of disclosures:** keep required information visible without "See more"; Google needs disclosures in the ad or an easy-to-find landing page.
+
+**Not verified at all:**
+- Google India financial and crypto certification specifics, and Meta/Google 2026 healthcare changes.
+- IRDAI 2026 advertisement regulation text.
+- India synthetic-media labelling rule (final text and thresholds).
+- Whether SEBI finfluencer rules bind non-regulated advertisers.
+
+**In the app:** a Compliance card sets the market (India, US, UK, EU, Other), shows category rules, offers suggested disclaimers (editable, with a note on each), and lets you write your own. A disclaimer can be added to Meta primary text and image small print. It warns on unfilled [brackets], a missing disclaimer in regulated categories, and risky claims per category. It blocks generation for banned categories in the chosen market.
