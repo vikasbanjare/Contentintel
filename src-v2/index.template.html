@@ -14384,11 +14384,25 @@ const AD_RULES = [
   { re: /\b(click here)\b/i, level: 'yellow', rule: 'Generic call to action', fix: 'Use a specific CTA that says what happens next.' },
   { re: /\b(shocking|sensational|you won'?t believe|doctors hate)\b/i, level: 'yellow', rule: 'Sensational wording (Meta)', fix: 'Meta prohibits shocking or sensational copy. State the benefit plainly.' },
 ];
+// A rule only fires when the match is not negated: "not guaranteed", "no assured
+// returns", "do not offer guaranteed returns" are the honest wording that
+// disclaimers use, so flagging them would punish the very text that makes an ad safe.
+const NEGATION_BEFORE = /\b(not|no|never|isn'?t|aren'?t|doesn'?t|don'?t|cannot|can'?t|without|nor|neither)\b[^.!?\n]{0,28}$/i;
+function ruleHit(re, text) {
+  if (re.source === '.') return re.test(text);   // category-ban rules always fire
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
+  let m;
+  while ((m = g.exec(text))) {
+    if (!NEGATION_BEFORE.test(text.slice(Math.max(0, m.index - 40), m.index))) return true;
+    if (m[0].length === 0) g.lastIndex++;
+  }
+  return false;
+}
 function adLintField(text, limit) {
   const t = String(text || '');
   const out = [];
   if (limit && t.length > limit) out.push({ level: 'red', rule: 'Over the character limit', fix: `${t.length}/${limit}. Cut ${t.length - limit} characters.` });
-  AD_RULES.forEach(r => { if (r.re.test(t)) out.push({ level: r.level, rule: r.rule, fix: r.fix }); });
+  AD_RULES.forEach(r => { if (ruleHit(r.re, t)) out.push({ level: r.level, rule: r.rule, fix: r.fix }); });
   return out;
 }
 function adRsaCoverage(headlines, descriptions) {
@@ -14480,7 +14494,7 @@ function complianceCheck(catId, market, texts, disclaimer) {
   const out = [];
   const body = (texts || []).join('\n');
   const cat = catById(catId);
-  (COMPLIANCE_RULES[catId] || []).forEach(r => { if ((!r.market || r.market === market) && r.re.test(body)) out.push({ level: r.level, rule: r.rule, fix: r.fix }); });
+  (COMPLIANCE_RULES[catId] || []).forEach(r => { if ((!r.market || r.market === market) && ruleHit(r.re, body)) out.push({ level: r.level, rule: r.rule, fix: r.fix }); });
   if (cat.regulated && !(disclaimer || '').trim() && !['gaming', 'alcohol', 'jobs'].includes(catId)) out.push({ level: 'yellow', rule: 'No disclaimer set', fix: 'This is a regulated category. Add the required disclaimer in the Compliance card (suggested wording is provided).' });
   if (catId === 'realestate' && !/rera/i.test(body + ' ' + (disclaimer || ''))) out.push({ level: 'yellow', rule: 'RERA number missing', fix: 'India requires the RERA registration number in real-estate ads.' });
   if (/\[[^\]]+\]/.test(disclaimer || '')) out.push({ level: 'red', rule: 'Disclaimer has unfilled [brackets]', fix: 'Fill in the bracketed details before using the disclaimer.' });
