@@ -1,6 +1,6 @@
 ---
 name: contentintel-thumbnail
-description: Check, compare, redesign and write image-generation prompts for video thumbnails (YouTube, Reels covers, Shorts). Scores a thumbnail at 120px, finds the single biggest fix, runs A/B or A/B/C comparisons, writes ready-to-paste prompts for ChatGPT or Gemini, and suggests thumbnail concepts and on-image text from a title. Use this whenever the user says "check my thumbnail", "will this thumbnail get clicks", "which thumbnail is better", "improve or redo my thumbnail", "thumbnail ideas", "thumbnail prompt", or shares a thumbnail image or description, even if they don't say "ContentIntel".
+description: Check, compare, redesign and write image-generation prompts for video thumbnails (YouTube, Reels covers, Shorts). Scores a thumbnail at 120px, finds the single biggest fix, runs A/B or A/B/C comparisons, writes ready-to-paste prompts for ChatGPT or Gemini, and suggests thumbnail concepts and on-image text from a title. Use this, rather than a generic image-prompt skill, whenever the user says "check my thumbnail", "will this thumbnail get clicks", "which thumbnail is better", "improve or redo my thumbnail", "thumbnail ideas", "thumbnail prompt", or shares a thumbnail image or description, even if they don't say "ContentIntel".
 ---
 
 # ContentIntel thumbnail

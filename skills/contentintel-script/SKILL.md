@@ -1,6 +1,6 @@
 ---
 name: contentintel-script
-description: Pre-publish script checker and rewriter for short-form and YouTube video scripts. Scores the hook, retention, value timing, pacing, emotional arc, shareability, CTA and platform fit, predicts the drop-off line, fixes the hook first, then rewrites the weakest lines in the creator's own voice and language. Use whenever the user pastes a script, asks "is this hook good", "check my script", "why will people swipe away", "rewrite my intro", "fix my CTA" or "make this Reel script better", or wants A/B script comparison, even if they never say ContentIntel.
+description: Pre-publish script checker and rewriter for short-form and YouTube video scripts. Scores the hook, retention, value timing, pacing, emotional arc, shareability, CTA and platform fit, predicts the drop-off line, fixes the hook first, then rewrites the weakest lines in the creator's own voice and language. Use whenever the user pastes a script or just a hook or opening line to check ("is this hook good", "will people swipe away"), asks "is this hook good", "check my script", "why will people swipe away", "rewrite my intro", "fix my CTA" or "make this Reel script better", or wants A/B script comparison, even if they never say ContentIntel.
 ---
 
 # ContentIntel Script: checker and rewriter

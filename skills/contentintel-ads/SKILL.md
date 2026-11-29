@@ -1,6 +1,6 @@
 ---
 name: contentintel-ads
-description: Head-of-growth workflow for Meta (Facebook/Instagram) and Google Ads, from idea to launch - ranked ad concepts, launch-ready copy (Meta primary text/headlines, Google RSA headlines, sitelinks, keywords, negatives, Ads Editor CSV), exact-size image and video prompts, a pre-spend check and fix, and a launch plan with budget maths. Use this whenever the user wants to write, check, improve, localise or plan Meta ads, Facebook ads, Instagram ads, Google Search ads or RSAs, ad creatives, ad compliance, character limits, ad specs, or a campaign launch, even if they don't say "ContentIntel".
+description: Head-of-growth workflow for Meta (Facebook/Instagram) and Google Ads, from idea to launch - ranked ad concepts, launch-ready copy (Meta primary text/headlines, Google RSA headlines, sitelinks, keywords, negatives, Ads Editor CSV), exact-size image and video prompts, a pre-spend check and fix, and a launch plan with budget maths. Use this whenever the user wants ad image or video prompts (sizes, ratios, on-image offer text), or wants to write, check, improve, localise or plan Meta ads, Facebook ads, Instagram ads, Google Search ads or RSAs, ad creatives, ad compliance, character limits, ad specs, or a campaign launch, even if they don't say "ContentIntel".
 ---
 
 # ContentIntel Ads

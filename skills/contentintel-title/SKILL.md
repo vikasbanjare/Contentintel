@@ -1,6 +1,6 @@
 ---
 name: contentintel-title
-description: Check, compare, rank and rewrite video titles and packaging (YouTube, Shorts, Reels, TikTok). Scores click chance, curiosity gap, clarity and mobile/search fit, shows the ~40-character mobile cut, compares A vs B, ranks a batch of titles, and writes 10 labelled alternatives in the title's own language (Hindi and Hinglish included). Use this whenever the user says "check my title", "is this title good", "which title is better", "rank these titles", "give me title ideas", "improve my headline", "will this get clicks", or pastes a list of titles, even if they don't say "ContentIntel".
+description: Check, compare, rank and rewrite video titles and packaging (YouTube, Shorts, Reels, TikTok). Scores click chance, curiosity gap, clarity and mobile/search fit, shows the ~40-character mobile cut, compares A vs B, ranks a batch of titles, and writes 10 labelled alternatives in the title's own language (Hindi and Hinglish included). Use this whenever the user compares or picks between titles ("A or B"), or says "check my title", "is this title good", "which title is better", "rank these titles", "give me title ideas", "improve my headline", "will this get clicks", or pastes a list of titles, even if they don't say "ContentIntel".
 ---
 
 # ContentIntel title
