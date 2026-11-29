@@ -22,6 +22,7 @@ NEW_SECTIONS = {
   "ci-competitor.jsx": "ci-app.jsx",
   "ci-free.jsx":       "ci-engine.jsx",
   "ci-intel.jsx":      "ci-app.jsx",
+  "ci-ads.jsx":        "ci-app.jsx",
 }
 
 def load(name):

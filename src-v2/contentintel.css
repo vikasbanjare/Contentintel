@@ -781,8 +781,10 @@ button:active { transform: scale(0.985); }
 
 /* Phone ≤480px */
 @media (max-width: 480px) {
-  /* Nav: tighten, hide keybtn text labels */
-  .ci-nav { gap: 5px; padding: 0 10px; }
+  /* Nav: tighten, hide keybtn text labels. No backdrop-filter here: it makes
+     .ci-nav the containing block for position:fixed, which trapped the
+     "bottom" tab bar inside the 60px header on top of the logo. */
+  .ci-nav { gap: 5px; padding: 0 10px; backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--nav-bg, rgba(7, 9, 14, 0.96)); }
   .ci-keybtn span:not(.ci-keydot) { display: none; }
   .ci-keybtn { padding: 0 10px; min-width: 36px; justify-content: center; }
 
@@ -798,6 +800,9 @@ button:active { transform: scale(0.985); }
   .ci-home-section { padding-left: 16px !important; padding-right: 16px !important; }
   .ci-work, .ci-work.wide { padding: 16px 14px 80px; }
   .ci-split-grid { padding: 18px !important; gap: 22px !important; }
+
+  /* Feedback pill sits above the bottom tab bar instead of covering Ask/More. */
+  .ci-fb-btn { bottom: 70px !important; right: 12px !important; height: 38px !important; padding: 0 13px !important; font-size: 12.5px !important; }
 
   /* Bottom nav: move tabs to a fixed bottom bar */
   .ci-tabs {

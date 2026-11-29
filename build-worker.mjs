@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 const w0 = {};
 globalThis.window = w0;
-for (const f of ['research.js','research1.js','research2.js','research3.js','research4.js','research5.js','research6.js']) {
+for (const f of ['research.js','research1.js','research2.js','research3.js','research4.js','research5.js','research6.js','research7.js']) {
   let src; try { src = readFileSync(f, 'utf8'); } catch (e) { continue; }
   try { (0, eval)(src); } catch (e) { console.log('eval fail', f, e.message.slice(0,80)); }
 }

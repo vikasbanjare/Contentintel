@@ -34,7 +34,7 @@ function FeedbackWidget() {
 
   return (
     <>
-      <button onClick={() => setOpen(true)} title="Send feedback"
+      <button onClick={() => setOpen(true)} title="Send feedback" className="ci-fb-btn"
         style={{ position: 'fixed', right: 20, bottom: 20, zIndex: 120, height: 44, padding: '0 18px', borderRadius: 999,
           border: '1px solid var(--stroke-2)', background: 'var(--surface-2)', color: 'var(--text-1)', fontSize: 13.5, fontWeight: 600,
           cursor: 'pointer', boxShadow: '0 8px 28px rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', gap: 8 }}>
