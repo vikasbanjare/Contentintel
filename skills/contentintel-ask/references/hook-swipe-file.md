@@ -1,0 +1,98 @@
+# Hook swipe file (80 hooks) and day-matching
+
+Contents: how to use · Category 1 Instant attention · Category 2 Tips and hacks · Category 3 Teaching and how-to · Category 4 Storytelling and mindset · Day-match bonus
+
+## How to use
+Never output a template with blanks. Adapt each pattern to the user's actual topic, language and voice (Hindi stays Hindi, Hinglish stays Hinglish), and check it with the 3-second hook architecture in `growth-science.md`. Name the hook force it runs on (curiosity, contrarian, emotional tension, specificity, subtle authority). Do not claim results, savings or numbers the user cannot back up: a hook that over-promises hurts retention and trust. If a pattern is the saturated default in the user's niche, change the angle.
+
+
+CATEGORY 1 — INSTANT ATTENTION (stop the scroll in <1s):
+1. "Stop scrolling — this will save you [specific amount/time]."
+2. "Nobody is talking about this, and it's costing you [stake]."
+3. "I wasn't going to share this, but…"
+4. "Delete [common thing] right now. Here's why."
+5. "You've been lied to about [topic]."
+6. "This took me [long time] to learn. You'll get it in [short time]."
+7. "Watch this before you [common action] again."
+8. "[Shocking number]% of people get this wrong."
+9. "The [industry] doesn't want you to know this."
+10. "I did [extreme action] so you don't have to."
+11. "POV: you finally figured out [desired outcome]."
+12. "This is your sign to stop [common mistake]."
+13. "Warning: [topic] is changing on [date/event]."
+14. "Everyone's doing [X]. Almost everyone's doing it wrong."
+15. "The fastest way to [outcome] that nobody uses."
+16. "If you only watch one video about [topic], make it this one."
+17. "Here's what [impressive result] actually looks like."
+18. "I tested [thing] for [timeframe]. The results shocked me."
+19. "Read that caption again. Now here's the proof."
+20. "You have [short time] to fix this before [consequence]."
+
+CATEGORY 2 — TIPS & HACKS (practical value, save-worthy):
+21. "[Number] [tools/tricks] that feel illegal to know."
+22. "The 10-second trick that [specific outcome]."
+23. "Steal my exact [system/template/routine]."
+24. "How I [result] without [common painful method]."
+25. "[Number] mistakes killing your [goal] (fix #3 today)."
+26. "Do this every [time period] and watch [metric] grow."
+27. "One setting that changes everything in [app/tool]."
+28. "The lazy way to [desired outcome] that actually works."
+29. "[Number] free tools that replace [expensive thing]."
+30. "Save this for the next time you [trigger situation]."
+31. "My [outcome] formula in [number] steps."
+32. "What I'd do if I had to start [goal] from zero."
+33. "[Number] things I wish I knew before [starting X]."
+34. "Try this for 7 days and tell me it doesn't work."
+35. "The [adjective] hack [group] uses to [outcome]."
+36. "Screenshot this — you'll need it when [situation]."
+37. "Replace [common habit] with this one thing."
+38. "How to [outcome] in half the time."
+39. "The 80/20 of [topic]: do these 2 things, skip the rest."
+40. "[Tool/method] is free, and it beats [paid thing]. Proof:"
+
+CATEGORY 3 — TEACHING & HOW-TO (authority + clarity):
+41. "Here's exactly how [impressive thing] works."
+42. "Let me break down [complex topic] in [short time]."
+43. "How [famous example] actually [achieved outcome]."
+44. "The real reason [common thing] happens."
+45. "[Topic] explained so simply your [relative] would get it."
+46. "Step 1 is where 90% of people quit. Here's all 5."
+47. "What [experts] know about [topic] that beginners don't."
+48. "I studied [number] [examples] — here's the pattern."
+49. "From [bad state] to [good state]: the full process."
+50. "Why [counterintuitive thing] beats [obvious thing]."
+51. "The beginner's guide to [topic] I wish I had."
+52. "How to tell if your [thing] is actually working."
+53. "[Number] levels of [skill]: which one are you?"
+54. "Every [niche] beginner asks this. Here's the answer."
+55. "The science behind [everyday phenomenon]."
+56. "Stop guessing — this is how [metric] is really measured."
+57. "What happens when you [action] every day for [period]."
+58. "[Common term] doesn't mean what you think it means."
+59. "A pro [role] reacts to [common practice]."
+60. "If I had to teach [topic] in 60 seconds, here it is."
+
+CATEGORY 4 — STORYTELLING & MINDSET (emotion + connection):
+61. "A year ago I [low point]. Today [high point]. Here's what changed."
+62. "I almost quit [pursuit] the day before it worked."
+63. "The phone call that changed how I see [topic]."
+64. "Nobody clapped when I [milestone]. Post it anyway."
+65. "I lost [stake] because I ignored this one rule."
+66. "My [mentor/parent/boss] told me one sentence I can't forget."
+67. "Everyone said [dream] was unrealistic. Here's the update."
+68. "The day I stopped [habit] everything shifted."
+69. "I asked [number] [successful people] the same question."
+70. "This is embarrassing to admit, but it might help you."
+71. "What [hard experience] taught me about [universal theme]."
+72. "You're not behind. You're [reframe]. Let me explain."
+73. "The unsexy truth about [glamorised thing]."
+74. "I get this question every day: [question]. Real answer:"
+75. "Three years of [pursuit] in three sentences."
+76. "If you're [struggling situation] right now, watch this."
+77. "I documented my worst [failure] so you can skip it."
+78. "Success looked nothing like I expected. It looked like this."
+79. "The moment I knew [decision] was right."
+80. "Read this if [audience situation] — you're who I made it for."
+
+DAY-MATCH BONUS: pick the hook category by the audience's day-mood when relevant — MON/THU favour Category 4 + numbers (reset, proof), TUE favour Category 3 (learning), WED/FRI favour Category 1 (attention, fun), SAT/SUN favour Category 4 (aspiration, reflection). Always ADAPT the template to the creator's actual topic, language and voice — never output a template with blanks.
+
